@@ -4,17 +4,70 @@
 #include <string>
 #include <vector>
 #include <map>
+struct Customer
+{
+    int custkey;
+    int nationkey;
+};
 
-// Function to parse command line arguments
-bool parseArgs(int argc, char* argv[], std::string& r_name, std::string& start_date, std::string& end_date, int& num_threads, std::string& table_path, std::string& result_path);
+struct Orders
+{
+    int orderkey;
+    int custkey;
+    std::string orderdate;
+};
 
-// Function to read TPCH data from the specified paths
-bool readTPCHData(const std::string& table_path, std::vector<std::map<std::string, std::string>>& customer_data, std::vector<std::map<std::string, std::string>>& orders_data, std::vector<std::map<std::string, std::string>>& lineitem_data, std::vector<std::map<std::string, std::string>>& supplier_data, std::vector<std::map<std::string, std::string>>& nation_data, std::vector<std::map<std::string, std::string>>& region_data);
+struct LineItem
+{
+    int orderkey;
+    int suppkey;
+    double extendedprice;
+    double discount;
+};
 
-// Function to execute TPCH Query 5 using multithreading
-bool executeQuery5(const std::string& r_name, const std::string& start_date, const std::string& end_date, int num_threads, const std::vector<std::map<std::string, std::string>>& customer_data, const std::vector<std::map<std::string, std::string>>& orders_data, const std::vector<std::map<std::string, std::string>>& lineitem_data, const std::vector<std::map<std::string, std::string>>& supplier_data, const std::vector<std::map<std::string, std::string>>& nation_data, const std::vector<std::map<std::string, std::string>>& region_data, std::map<std::string, double>& results);
+struct Supplier
+{
+    int suppkey;
+    int nationkey;
+};
 
-// Function to output results to the specified path
-bool outputResults(const std::string& result_path, const std::map<std::string, double>& results);
+struct Nation
+{
+    int nationkey;
+    int regionkey;
+    std::string name;
+};
 
-#endif // QUERY5_HPP 
+struct Region
+{
+    int regionkey;
+    std::string name;
+};
+
+bool parseArgs(int argc, char *argv[], std::string &r_name, std::string &start_date, std::string &end_date, int &num_threads, std::string &table_path, std::string &result_path);
+
+bool readTPCHData(
+    const std::string &path,
+    std::vector<Customer> &customers,
+    std::vector<Orders> &orders,
+    std::vector<LineItem> &lineitems,
+    std::vector<Supplier> &suppliers,
+    std::vector<Nation> &nations,
+    std::vector<Region> &regions);
+
+bool executeQuery5(
+    const std::string &r_name,
+    const std::string &start_date,
+    const std::string &end_date,
+    int num_threads,
+    const std::vector<Customer> &customers,
+    const std::vector<Orders> &orders,
+    const std::vector<LineItem> &lineitems,
+    const std::vector<Supplier> &suppliers,
+    const std::vector<Nation> &nations,
+    const std::vector<Region> &regions,
+    std::map<std::string, double> &results);
+
+bool outputResults(const std::string &result_path, const std::map<std::string, double> &results);
+
+#endif
